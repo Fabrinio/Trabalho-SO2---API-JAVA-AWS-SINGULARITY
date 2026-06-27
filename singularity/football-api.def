@@ -1,0 +1,14 @@
+Bootstrap: docker
+From: eclipse-temurin:17-jdk-jammy
+
+%files
+    "/mnt/c/Projeto SO2/Sports-Events-System/target/matchescrud-0.0.1-SNAPSHOT.jar" /app/app.jar
+
+%environment
+    export JAVA_OPTS="-Xmx512m"
+
+%runscript
+    java -jar /app/app.jar \
+        --spring.datasource.url=$SPRING_DATASOURCE_URL \
+        --spring.datasource.username=$SPRING_DATASOURCE_USERNAME \
+        --spring.datasource.password=$SPRING_DATASOURCE_PASSWORD

@@ -11,7 +11,7 @@ import { Division } from '../models/division';
   providedIn: 'root',
 })
 export class ApiService {
-  private API_URL = 'http://localhost:8080/api/v1';
+  private API_URL = 'http://15.229.243.54/api/v1';
 
   // Refresh for re-rendering
   private _refreshEvents$ = new Subject<void>();
